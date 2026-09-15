@@ -1,0 +1,95 @@
+# Why a theorem-like source label carries no `alignment:` row.
+#
+# `scripts/check_labels.py --report` lists every theorem-like label with no row. That
+# is a COVERAGE signal, not a defect list: the Stage-8 slice-2 triage opened all 45
+# Group-A labels and found most of them are not missing correspondences at all. This
+# file records the verdict per label so a later sweep reads them as settled rather
+# than re-deriving the same 45.
+#
+# Format:  <slug>:<label>    <verdict>    <detail>
+#
+# Verdicts:
+#   sibling       The same statement is claimed under an equivalent label in another
+#                 packet. Deliberately NOT given a duplicate row: the two packets'
+#                 wordings are near-identical but not always identical (P03's
+#                 `lem:P03-B-comm` absorbs a prefactor that P03.B's `lem:B-core`
+#                 keeps explicit), so a row asserting equivalence would be a fidelity
+#                 claim nobody verified clause-by-clause. Naming the sibling is the
+#                 weaker statement that is actually true.
+#   out-of-scope  The content lives in AnalysisBase or Mathlib. The schema requires
+#                 `declaration:` to name something a page in THIS repo declares, so no
+#                 row is expressible. Precedent: `lem:lfsq-basic`, recorded under
+#                 "Not debts" in the staging plan's Debt register.
+#   standing      A real divergence with no owner, recorded so it is not rediscovered
+#                 as a bug.
+#   unverified    Triaged as far as the tex but NOT confirmed against the Lean. These
+#                 are the honest residue of slice 2 and are tracked as LBL-triage-tail.
+#                 Do not read them as settled.
+#
+# A label listed here still shows in --report. This file explains, it does not suppress.
+
+# --- Volterra Paper B ------------------------------------------------------------
+volterra-density-decay-b:prop:kernel-bound   sibling   claimed as volterra-b123-infra:prop:KVP-model-bound -> K_VP_modelKernelBound (GaussianKernel, proved)
+volterra-density-decay-b:lem:operator-small  sibling   claimed as volterra-b123-infra:cor:eps0-small-package -> K_VP_eps0_le_half + K_VP_inv_one_sub_eps0_le_two (GaussianKernel, proved)
+volterra-density-decay-b:def:transforms      out-of-scope   the spatial-coefficient / velocity-transform normalizations; this repo uses AnalysisBase's CylinderFourier conventions and does not restate them
+volterra-density-decay-b:lem:gaussian-FT     standing   the Gaussian velocity transform's closed form is taken as the DEFINITION of K_VP (GaussianKernel.lean:84 defines it as -a*d*t*exp(-(th/2*|k|^2*t^2))), so the identity is assumed, not derived. Same shape as Debt-register D-3 (Jeps's two definitions), and like D-3 it has no consumer: nothing needs K_VP to mean the transform of a Gaussian.
+
+# --- Volterra Paper A ------------------------------------------------------------
+volterra-density-decay-a:def:kernel-norms      unverified   defines K0maj/Kbetamaj/eps0/epsBeta; those names exist in the Lean but this triage did not confirm WHERE they are defined or whether a def-row is warranted
+volterra-density-decay-a:lem:L1-from-pointwise unverified   its display eq:L1-pointwise-kt is unclaimed; DecayTransfer claims the differently-labelled eq:summary-L1-pointwise, and whether these are the same clause was not confirmed
+
+# --- b123 infrastructure ---------------------------------------------------------
+volterra-b123-infra:lem:lfsq-basic        out-of-scope   content in AnalysisBase; already recorded under "Not debts" in the staging plan's Debt register
+volterra-b123-infra:lem:freq-ge-one       out-of-scope   "k in Z^d, k /= 0 implies 1 <= |k|" -- an AnalysisBase lattice fact, same species as lem:lfsq-basic
+volterra-b123-infra:lem:lfsq-time-scaling out-of-scope   scaling of the closed-form phase; AnalysisBase bracket algebra
+volterra-b123-infra:lem:coulomb-field-insertion  unverified   discussed in the Stage-3 blueprint; not confirmed against a declaration here
+
+# --- P01 -------------------------------------------------------------------------
+p01-bootstrap-norms:prop:P01-closure-target      out-of-scope   this IS AnalysisBase's Continuation.bootstrap_closure (BootstrapClosure.lean:56), verified present at the Stage-8 recon; not expressible as a row here
+p01-bootstrap-norms:def:P01-bootstrap-interval   unverified   the admissible-time set; BootstrapQuantities claims def:P01-quantities and def:P01-multipliers but an admissibility def was not located
+
+# --- P03 (parent packet; the Lean cites the P03.B infra sub-packet) ---------------
+p03-gevrey-multiplier-algebra:lem:P03-B-comm       sibling   claimed as p03b-commutator-field:lem:B-comm; see the Debt register's "Not debts" note -- cite lem:B-core downstream unless the factor-free shape is wanted
+p03-gevrey-multiplier-algebra:lem:P03-B-comm-core  sibling   claimed as p03b-commutator-field:lem:B-core -> Commutator/Core
+p03-gevrey-multiplier-algebra:ass:P03-params       sibling   the tex says "Standing parameters, from P01"; P01's parameter labels carry the rows
+p03-gevrey-multiplier-algebra:def:P03-mult         sibling   the tex says "Gevrey multipliers, from P01"; claimed as p01-bootstrap-norms:def:P01-multipliers -> streamSymbolA
+p03-gevrey-multiplier-algebra:lem:P03-scalar-diffs      unverified   two scalar difference bounds; scalar Gevrey inequalities are largely AnalysisBase, not confirmed
+p03-gevrey-multiplier-algebra:lem:P03-time-gap          unverified   "original statement, retained"; the corrected variant below supersedes it in the tex
+p03-gevrey-multiplier-algebra:lem:P03-time-gap-corrected unverified   not confirmed against a declaration
+p03-gevrey-multiplier-algebra:lem:P03-field-density     unverified   density-field multiplier comparison under a Coulomb-type bound; not confirmed
+
+# --- P06 parent packet: generic utilities ----------------------------------------
+p06-echo-schur-kernel:lem:subadd     out-of-scope   sub/superadditivity of r^s; AnalysisBase GevreyScalarInequalities
+p06-echo-schur-kernel:lem:poly-conv  out-of-scope   X^a e^-X <= a^a e^-a; AnalysisBase scalar inequality
+p06-echo-schur-kernel:lem:exp-poly   out-of-scope   exp-beats-poly sup and integral (IF005); AnalysisBase
+p06-echo-schur-kernel:lem:lattice    out-of-scope   Gevrey lattice tail (IF008); AnalysisBase
+p06-echo-schur-kernel:cor:absorb     out-of-scope   uniform absorption of a Gevrey weight against a polynomial; AnalysisBase
+p06-echo-schur-kernel:lem:coord-split out-of-scope  coordinate-wise lower bound for the mixed bracket; AnalysisBase bracket geometry
+p06-echo-schur-kernel:lem:drift      out-of-scope   drift identities and reverse-triangle bounds; AnalysisBase
+p06-echo-schur-kernel:lem:window     sibling   verbatim the same statement as p06pre-b-echo-resonance-sum:lem:pre-b-window-fix -- both texts opened and compared; that sibling is itself unverified, so the pair resolves together
+
+# --- P06 parent packet: the estimates, claimed under the P06pre sub-packets -------
+p06-echo-schur-kernel:prop:P06-schur      sibling   the Echo cluster claims p06pre-b-echo-resonance-sum:thm:pre-b-echo -> echo_schur_bounds (Echo.lean)
+p06-echo-schur-kernel:cor:P06-operator    sibling   the operator bound on L^2_t l^2_k; claimed via p06pre-a-schur-test:thm:pre-a-schur -> schur_test_l2 (Base/SchurTest)
+p06-echo-schur-kernel:lem:P06-adjoint     sibling   the column half; claimed via p06pre-b:lem:pre-b-echo-col -> echo_col_bound
+p06-echo-schur-kernel:lem:P06-resonant    sibling   resonant row bound; claimed via the p06pre-b row lemmas -> echo_row_bound
+p06-echo-schur-kernel:lem:P06-col-res     sibling   resonant column bound; claimed via p06pre-b:lem:pre-b-echo-col
+p06-echo-schur-kernel:lem:P06-col-nonres  sibling   non-resonant column bound; claimed via p06pre-b:lem:pre-b-echo-col
+
+# --- P06pre packets --------------------------------------------------------------
+p06pre-a-schur-test:prop:pre-a-fubini        out-of-scope   Fubini/Tonelli symmetry for a nonnegative iterated sum-integral; Mathlib (lintegral/tsum Tonelli), a proof step of schur_test_l2 rather than a claim of its own
+p06pre-b-echo-resonance-sum:cor:pre-b-schursum   sibling   the row/column window sums; claimed as thm:pre-b-echo -> echo_schur_bounds
+p06pre-b-echo-resonance-sum:lem:pre-b-window-fix unverified   affine window length; WindowIntegral is the likely home but no declaration was confirmed
+
+# --- infra B ---------------------------------------------------------------------
+infra-integral-estimates-b:lem:bracket-int      unverified   one-dimensional bracket integrability; likely AnalysisBase, not confirmed
+infra-integral-estimates-b:lem:gaussian-moment  unverified   moment integrability; likely AnalysisBase, not confirmed
+
+# --- P15 (the epsilon limit and scattering) ---------------------------------------
+p15-epsilon-limit-scattering:def:P15-Enorm    sibling   the tex says the energy functional is quoted from P01/P09; claimed as p09-energy-bootstrap-improvement's enerFun / Ener_eps (EnergyBootstrap/Instantiation, proved). P15 restates it verbatim and adds nothing, so a duplicate row here would assert an equivalence nobody checked clause by clause.
+p15-epsilon-limit-scattering:def:P15-eqn      standing   the regularized profile equation, quoted from P00. It has no coefficient-carrier Lean realization (register entry MATH-P10-regprofile: RegularizedVP.NLeps lives on Xast d M over a bundle Stage 7 never instantiates), AND the tex's display is stale -- it writes J_eps = M_theta . S_eps, the pre-repair form, where the landed FieldTrace.Jeps is the repaired J^flat_eps = M_theta . Pi_eps (register entry MATH-P11-repair-intake). Two register entries, no row.
+p15-epsilon-limit-scattering:lem:P15-lip-decay  out-of-scope   a scalar weighted-L2-plus-Lipschitz decay fact with no PDE, no Fourier and no kinetic object; the blueprint landed it in AnalysisBase as FunctionSpaces.lipschitz_tail_decay, and its alignment row lives there under the same slug. The schema requires declaration: to name something a page in THIS repo declares, so no row is expressible here. Same species as lem:lfsq-basic.
+p15-epsilon-limit-scattering:prop:P15-verbatim-cauchy      sibling   the "verbatim" restatement of prop:P15-cauchy in the source's own display; the substantive label is prop:P15-cauchy, which carries a not-formalized row on the ScatteringData page (findings M3 / MATH-P15-cauchy-derivloss and MATH-P10-regprofile).
+p15-epsilon-limit-scattering:thm:P15-verbatim-limit        sibling   the "verbatim" restatement of thm:P15-limit; the substantive label is thm:P15-limit, which carries a not-formalized row on the ScatteringData page.
+p15-epsilon-limit-scattering:prop:P15-verbatim-scattering  sibling   the "verbatim" restatement of prop:P15-scattering; claimed at prop:P15-scattering -> Limit.scattering (Scattering.lean, proved, constant existentially bound per finding M4).
+p15-epsilon-limit-scattering:prop:P15-verbatim-damping     sibling   the "verbatim" restatement of thm:P15-damping; claimed at thm:P15-damping -> Limit.damping (Damping.lean, proved at the rate <t>^{-2b/3}, register entry MATH-P15-rate-sharp).

@@ -1,0 +1,221 @@
+# Source registry: `slug: Human Title (arXiv:… / DOI)`, one per line, '#' comments allowed.
+#
+# A module page carrying an `alignment:` block must name one of these slugs in its `source:`
+# key — so a mistyped slug is a `check` failure, not a silently orphaned correspondence row.
+# The title is what appears as the section heading in generated/CORRESPONDENCE.md and as
+# `sources[].title` in generated/fidelity.yaml.
+#
+# ---------------------------------------------------------------------------------------
+# Phase 4 decision D4 (see _formalization/phase4_bucket_c_staging_plan.md):
+# the P00–P15 intake packets are the SOURCE OF RECORD, because they carry the labels the Lean
+# was actually written against (`thm:P14-global-reg`, `lem:pre-b-echo-col`, …). CIRMLD is the
+# upstream notes, registered separately. There is no single unified manuscript — the packet set
+# *is* the document being formalized.
+#
+# Packets live in `D:\LeanProjects\TestProject\IntakeTex\` at tag `phase4-tex-sources` (16abda6).
+#
+# CORRECTION (Stage 7). This line previously cited 07684c7. The tag `phase4-tex-sources` now
+# resolves to 16abda6: the commit was rewritten after Stage 6's recon, and 07684c7 survives only
+# as a dangling object with the same date and subject -- so a reader who resolved the hash instead
+# of the tag would get a revision no tag points at, and a fresh clone would get nothing at all.
+# `git diff 07684c7 16abda6` is empty, so every citation written against the old hash is
+# content-correct; only the anchor moved.
+#
+# CORRECTION (Stage 3). This line previously cited tag `phase4-reference` (bc935f6). That was
+# wrong: `.gitignore` re-included `!*.md` and `!*.lean` but never `*.tex`, so no tex file was
+# tracked in any of the three repos and `phase4-reference` contains none. Every alignment row
+# written before Stage 3 cited a source that was not stored at the revision named here. The tex
+# is now committed (77 files) and `phase4-tex-sources` is the anchor; the Lean reference tags
+# `phase4-reference` and `phase4-echo-split` are unchanged and still pin the Lean.
+#
+# Each title below names the VERSION OF RECORD — the packets went through a
+# `first-pass → _pedantic → _corrected → _CHECKER_report` ladder and the authoritative file is
+# NOT always the shortest name. P06 in particular: the first-pass reduction was *provably false*
+# for 1/3 < s < 1/2, and `_corrected_detailed` supersedes it. Cite the file named here.
+# ---------------------------------------------------------------------------------------
+
+# --- upstream notes (background; not the document being formalized) ---
+cirmld: J. Bedrossian, A brief introduction to the mathematics of Landau damping (arXiv:2211.13707)
+
+# --- P00 / P00A / P00B — regularized profile VP well-posedness ---
+# RELOCATED (P16a). These three were the last packet-set entries whose tex lived ONLY in
+# `D:\LeanProjects\TestProject\IntakeTex\`, so until P16a **no `alignment:` row citing a P00,
+# P00A or P00B label could be resolved from inside this repository** and the "resolve a
+# citation, don't read it" rule could not be run by CI on any of them. P16a is the first packet
+# to formalize against them directly, and copies all three into this repo's `IntakeTex/`. Every
+# P00* row is now checkable here. This is the same relocation P07–P15 went through, for the same
+# reason; unlike those, no retitling was needed — the version of record was already the
+# `_pedantic` file for P00/P00B and the sole file for P00A.
+p00-reg-vp-gwp: P00 Regularized Profile Vlasov-Poisson GWP, pedantic (IntakeTex/P00_regularized_profile_vp_gwp_pedantic.tex)
+p00a-field-trace-infra: P00A Field Trace Infrastructure (IntakeTex/P00A_field_trace_infra.tex)
+p00b-xast-continuation: P00B Xast Continuation Infrastructure, pedantic (IntakeTex/P00B_xast_continuation_infra_pedantic.tex)
+
+# --- P01 — bootstrap norms and parameter hierarchy ---
+p01-bootstrap-norms: P01 Bootstrap Norms and Parameter Hierarchy (P01_bootstrap_norms_and_parameters_pedantic.tex)
+
+# --- P02 — profile Fourier / density identities, and its four sub-packets ---
+p02-profile-fourier: P02 Profile Fourier and Density Identities (P02_profile_fourier_density_identities_pedantic.tex)
+p02a0-coordinate-partials: P02.A0 Coordinate Partials / Frechet Derivative Bridge (P02_packetA0_coordinate_partials_fderiv_bridge.tex)
+p02a-profile-derivative-symbol: P02.A Gate and Profile Derivative Symbol (P02_packetA_gate_and_profile_derivative_symbol.tex)
+p02b-transported-field-convolution: P02.B Transported Field Convolution (P02_packetB_transported_field_convolution.tex)
+p02c-regularized-nonlinear-fourier: P02.C Regularized Nonlinear Fourier (P02_packetC_regularized_nonlinear_fourier.tex)
+
+# --- P03 — Gevrey multiplier algebra, and its two infra sub-packets ---
+p03-gevrey-multiplier-algebra: P03 Gevrey Multiplier Algebra (P03_gevrey_multiplier_algebra_pedantic.tex)
+p03a-scalar-bracket-multiplier: P03.A Scalar Bracket Multiplier Infrastructure (P03_infra_A_scalar_bracket_multiplier.tex)
+p03b-commutator-field: P03.B Commutator and Field Infrastructure (P03_infra_B_commutator_field.tex)
+
+# --- P04 — regularizer S/J lemmas ---
+p04-regularizer-s-j: P04 Regularizer Lemmas for S and J (P04_regularizer_S_J_lemmas_pedantic.tex)
+p04pre-gaussian-multiplier-bounds: P04pre Scalar Gaussian Multiplier Bounds (P04pre_scalar_gaussian_multiplier_bounds.tex)
+
+# --- P05 — trilinear shift-convolution ---
+p05-trilinear-shift-convolution: P05 Trilinear Shift-Convolution Estimate (P05_trilinear_shift_convolution_pedantic.tex)
+p05a-trilinear-infra: P05a Trilinear Infrastructure (P05a_trilinear_infra.tex)
+p05b-trilinear-estimate: P05b Trilinear Estimate (P05b_trilinear_estimate.tex)
+
+# --- P06 — echo Schur kernel. CORRECTED versions are authoritative; see header note. ---
+p06-echo-schur-kernel: P06 Echo Schur Kernel, corrected (P06_echo_schur_kernel_corrected_detailed.tex)
+p06pre-a-schur-test: P06pre.a Schur Test on Mixed L2 (P06pre_a_schur_test_mixed_l2.tex)
+p06pre-b-echo-resonance-sum: P06pre.b Echo Resonance Sum, corrected (P06pre_b_echo_resonance_sum_corrected_detailed.tex)
+
+# --- Volterra / density-decay extraction papers (standalone; predate the packet numbering) ---
+# These four live at the TestProject ROOT, not in IntakeTex/. Version of record for the B123
+# bundle is the `.pedantic` file: its own editorial note states it revises
+# Volterra_B123_All_Infrastructure.tex by replacing vague tail/threshold language with explicit
+# inequalities and constants, and that no theorem or definition statement has been weakened.
+# Same ladder as the packets, so the same rule applies — cite the file named here.
+volterra-density-decay-a: Volterra Density Decay A (Volterra_Density_Decay_A.tex)
+volterra-density-decay-b: Volterra Density Decay B (Volterra_Density_Decay_B.tex)
+volterra-b123-infra: Volterra Density Decay B123 Infrastructure Bundle, pedanticized (Volterra_B123_All_Infrastructure.pedantic.tex)
+laplace-and-volterra: Laplace Transforms and the Volterra Equation (LaplaceAndVolterra.tex)
+
+# --- Infra packets under TestProject infra/. NOT at the root and NOT in IntakeTex/. ---
+# These were unversioned until TestProject 69b5963 (tag `phase4-tex-sources-2`) — 07684c7
+# scoped the tex un-ignore to root + IntakeTex/ and missed them, so a citation into infra/
+# resolved nowhere. Found by trying to resolve one: the Volterra adapter
+# `integral_mixedBracket_onLine_rpow_eq` cites `eq:scaled-t`, which is in none of the four
+# Volterra papers above but is exactly infra_integral_estimates_B's `lem:scaled`.
+infra-integral-estimates-b: Infra B — One-Dimensional Integral Estimates (infra/infra_integral_estimates_B.tex)
+infra-bracket-geometry-a: Infra A — Mixed Bracket Geometry (infra/infra_bracket_geometry_A.tex)
+infra-convolution-young-c: Infra C — Convolution and Young Inequalities (infra/infra_convolution_young_C.tex)
+
+# --- P07–P15 — the frontier. P07 has been through the pedantic rung; P08–P15 are first-pass. ---
+# Registered so `alignment: status: not-formalized` rows can track the frontier from day one
+# (Phase 4 decision D3). Retitle as each packet is matured through the tex ladder.
+#
+# P07 RETITLED (this repo's Stage-9 P07 slice). The version of record is the *pedantic* revision,
+# which lives in THIS repo at `IntakeTex/P07_energy_linear_background_pedantic.tex` (not in
+# TestProject's `IntakeTex/` at `phase4-tex-sources`, which carries only the first pass). It is the
+# file every P07 `alignment:` row is written against, and it is the one that exhibits `C_⋆` in
+# closed form; the first-pass sketch suppresses the constant.
+p07-energy-linear-background: P07 Energy Estimate for the Linear Background Term, pedantic (IntakeTex/P07_energy_linear_background_pedantic.tex)
+# P08 RETITLED (this repo's Stage-10 P08 slice), same reason as P07: the version of record is
+# the *pedantic* revision, which lives in THIS repo at
+# `IntakeTex/P08_energy_nonlinear_commutator_pedantic.tex`. It is the file every P08
+# `alignment:` row is written against, and the one that exhibits `C_sharp`/`C_flat` in closed
+# form; the first-pass sketch suppresses the constants and its headline statement
+# `prop:P08-verbatim` is *false at t = 0*, which the pedantic revision proves.
+p08-energy-nonlinear-commutator: P08 Energy Estimate for the Nonlinear Commutator Term, pedantic (IntakeTex/P08_energy_nonlinear_commutator_pedantic.tex)
+# P09 RETITLED (this repo's P09 slice), same reason as P07 and P08: the version of record is
+# the *pedantic* revision, which lives in THIS repo at
+# `IntakeTex/P09_energy_bootstrap_improvement_pedantic.tex`. It is the file every P09
+# `alignment:` row is written against; the first-pass sketch's headline
+# `prop:P09-improve-verbatim` (the single-`K` improvement) is **not derivable from P07+P08**,
+# which the pedantic revision proves as `prop:P09-singleK` and which is why nothing in this
+# repo states it. Note that three P09 labels -- `lem:P09-closure`, `eq:P09-Cbq`,
+# `lem:P09-timeweight` -- carry their `alignment:` rows in the **AnalysisBase** repo, because
+# decision gate G1 of `_formalization/p09_energy_bootstrap.blueprint.md` landed their
+# declarations there (they hold no Landau-damping content). AnalysisBase registers the same
+# slug for that purpose.
+p09-energy-bootstrap-improvement: P09 Energy Bootstrap Improvement, pedantic (IntakeTex/P09_energy_bootstrap_improvement_pedantic.tex)
+# P10 RETITLED (this repo's P10 slice), same reason as P07-P09: the version of record is the
+# *pedantic* revision, which lives in THIS repo at
+# `IntakeTex/P10_density_volterra_reduction_pedantic.tex`. It is the file every P10
+# `alignment:` row is written against, and the only one that carries the corrected sign C1
+# (`K = -t|k|^2 W f0`, not `+`) -- the first-pass `eq:P10-volterra-verbatim` is false with the
+# `+` -- and the corrected `lem:P10-sup-gevrey` hypothesis split that the `c = 0` case needs.
+p10-density-volterra-reduction: P10 Density Volterra Reduction, pedantic (IntakeTex/P10_density_volterra_reduction_pedantic.tex)
+# P11 RETITLED (this repo's P11 slice), same reason as P07-P10: the version of record is the
+# *pedantic* revision, which lives in THIS repo at
+# `IntakeTex/P11_density_source_easy_terms_pedantic.tex`. It is the file every P11 `alignment:`
+# row is written against. It is also the only version that carries the two P11 corrections the
+# first pass gets wrong: C1 (the frequency regions are defined at the integration variable `xi`,
+# never at `eta = kt`) and the `alpha = (b+2)/(s-a)` exponent (the first draft's `(b+1)/(s-a)`
+# passes the row Schur supremum and FAILS the column one). Cite the file named here.
+p11-density-source-easy-terms: P11 Density Source, Initial Data and Easy Terms, pedantic (IntakeTex/P11_density_source_easy_terms_pedantic.tex)
+# P12 RETITLED (this repo's P12 slice), same reason as P07-P11: the version of record is the
+# *pedantic* revision, which lives in THIS repo at
+# `IntakeTex/P12_density_reaction_kernel_pedantic.tex`. It is the file every P12 `alignment:`
+# row is written against. Two things only the pedantic revision carries: correction C6, the
+# strengthened field hypothesis `|W(l)| <= C_W' |l|^{-2}` that item 16's prefactor bound needs
+# (P11's weaker `(H_W)` yields an unbounded row sum near the diagonal), and correction C7, the
+# resonant threshold `a < (3s-1)/2` that the four landed Echo masses actually require -- the
+# first pass asks only for `a < s`, which is strictly weaker and does not discharge `ha'`.
+# Note that three P12 labels -- `lem:P12-strict-subadd`, `eq:P12-cstar`, `lem:P12-window` --
+# carry their `alignment:` rows in the **AnalysisBase** repo, because decision gate D3 of
+# `_formalization/p12_density_reaction_kernel.blueprint.md` landed their declarations there
+# (they hold no Landau-damping content). AnalysisBase registers the same slug for that purpose,
+# exactly as it does for P09.
+p12-density-reaction-kernel: P12 Density Source Reaction Kernel, pedantic (IntakeTex/P12_density_reaction_kernel_pedantic.tex)
+# P13 RETITLED (this repo's P13 slice), same reason as P07-P12: the version of record is the
+# *pedantic* revision, which lives in THIS repo at
+# `IntakeTex/P13_density_bootstrap_improvement_pedantic.tex`. It is the file every P13
+# `alignment:` row is written against, and it is the one that carries corrections C1 (the
+# improvement holds for `eps` in `(0, eps1]`, NOT for all positive `eps`) and C2 (a single
+# bootstrap constant `K` cannot be handed to both the energy hypothesis and the density
+# conclusion once P09 is in the loop), neither of which the first pass states. Note that
+# `lem:P13-closure` carries its `alignment:` row in the **AnalysisBase** repo, because the P13
+# blueprint landed its declaration there (it holds no Landau-damping content); AnalysisBase
+# registers the same slug for that purpose, exactly as it does for P09 and P12.
+p13-density-bootstrap-improvement: P13 Density Bootstrap Improvement, pedantic (IntakeTex/P13_density_bootstrap_improvement_pedantic.tex)
+p14-global-bootstrap-closure: P14 Global Bootstrap Closure, pedantic (IntakeTex/P14_global_bootstrap_closure_pedantic.tex)
+# P15 RETITLED, same reason as P07-P14: the version of record is the *pedantic* revision, which
+# lives in THIS repo at `IntakeTex/P15_epsilon_limit_and_scattering_pedantic.tex`. It is the file
+# every P15 `alignment:` row is written against. Note that two P15 declarations carry their rows
+# in the **AnalysisBase** repo, because they hold no Landau-damping content and the blueprint
+# landed them there: the weighted-L2 Hoelder interpolation of item 10 and the scalar
+# Lipschitz-tail-decay lemma of item 37 (`lem:P15-lip-decay`). AnalysisBase registers the same
+# slug for that purpose, exactly as it does for P09, P12 and P13.
+p15-epsilon-limit-scattering: P15 Epsilon Limit and Scattering, pedantic (IntakeTex/P15_epsilon_limit_and_scattering_pedantic.tex)
+# P10a -- the perturbative resolvent, i.e. `ass:P10-resolvent` PROVED rather than assumed, for
+# small/weakly-coupled backgrounds. Filed as its own slug rather than folded into
+# `p10-density-volterra-reduction` because it is a separate tex with its own label namespace
+# (`ass:P10a-analytic`, `lem:P10a-majorant`, `thm:P10a-existence`, `thm:P10a-uniqueness`), and
+# because two of its statements diverge from the P10 packet's: `thm:P10a-uniqueness`'s pointwise
+# conclusion is NOT derivable at the source's own hypotheses (blueprint finding M1), and
+# `lem:P10a-majorant`'s proof carries one false justification line (finding M2) whose displayed
+# conclusion is nevertheless correct. Both are recorded on the module pages, not repaired silently.
+p10a-resolvent-perturbative: P10a Perturbative Resolvent, pedantic (IntakeTex/P10a_resolvent_perturbative_pedantic.tex)
+
+# P15a -- the Cauchy-repair packet: the derivative-loss mechanisms behind `prop:P15-cauchy`'s
+# `X_low` Grönwall, worked on the coefficient carrier. Filed as its own slug rather than folded
+# into `p15-epsilon-limit-scattering` because it is a separate tex with its own label namespace
+# (`lem:P15a-divfree`, `lem:P15a-exact-cancel`, `lem:P15a-commutator`, `lem:P15a-aniso`,
+# `lem:P15a-product`, `prop:P15a-cauchy-repaired`, `thm:P15a-uniqueness`), and because three of
+# its displayed statements do not survive contact with this carrier: `eq:P15a-aniso-Hq0` is FALSE
+# as displayed (its left-hand side is `+infinity` for every nonzero pullback field, blueprint
+# finding M3, register `MATH-P15a-aniso-Hq0`), `lem:P15a-commutator`'s constant cannot depend only
+# on `(q,d)` (finding M1) and its `W^{q+1,infinity}` hypothesis is unavailable (finding M2,
+# register `MATH-P15a-commutator-modesum`). All three are recorded as divergence rows on the
+# module pages, not repaired silently. Six of the packet's dependency citations resolve to nothing
+# in this repository (finding M4: `ass:P00-potential`, `ass:P01-params`, `def:P00-field`,
+# `lem:P00-L2`, `lem:P00-Smap`, `rem:P00-divfree` -- P00-P06 tex are not in `IntakeTex/`), so
+# every item cites landed Lean for those instead of the label.
+# **PARTLY STALE as of P16a**: the three P00 tex files are now in this repo's `IntakeTex/` (see the
+# P00 block above), so five of those six labels -- `ass:P00-potential`, `def:P00-field`,
+# `lem:P00-L2`, `lem:P00-Smap`, `rem:P00-divfree` -- DO now resolve here; only `ass:P01-params`
+# still does not. The P15a rows were written against landed Lean and are unaffected; the note is
+# corrected so that a later label sweep does not re-derive a false negative from it.
+p15a-cauchy-repair: P15a Cauchy Repair, pedantic (IntakeTex/P15a_cauchy_repair_pedantic.tex)
+
+# cleanLD -- the main-theorem manuscript this repository's public statement is measured against,
+# `cleanLD.tex` at the repo root. Registered 2026-09-04 with the R3 packet
+# (`_formalization/r3_equilibrium_bridge.blueprint.md`), the first packet to record an `alignment:`
+# row against it rather than against an IntakeTex packet. Its label namespace is small and
+# manuscript-level (`thm:MV`, `def:MV-solution`); the P00-P15 packets remain the source of record
+# for everything below the headline, because they carry the labels the Lean was written against.
+# The R-series repairs (R1 parameter compiler, R2 same-exponent, R3 equilibrium bridge, R4, R5
+# mean-zero) are precisely the packets whose fidelity claim is against this file.
+cleanld: cleanLD main theorem manuscript (cleanLD.tex)
+

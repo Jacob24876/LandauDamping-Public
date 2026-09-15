@@ -1,0 +1,22 @@
+name = "LandauDamping"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LandauDamping"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Depends on the shared analysis base (local path dep for now; switch to a git
+# rev once AnalysisBase has a remote). AnalysisBase brings Mathlib transitively,
+# pinned to v4.29.1 — keep this repo's lean-toolchain in lockstep.
+[[require]]
+name = "AnalysisBase-Public"
+git = "https://github.com/Jacob24876/AnalysisBase-Public.git"
+rev = "main"
+
+[[lean_lib]]
+name = "LandauDamping"

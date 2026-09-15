@@ -1,0 +1,192 @@
+# Declaration names that legitimately appear in more than one module page.
+# One bare name per line; '#' starts a comment.  The index keys on the bare name,
+# so two declarations in *different Lean namespaces* collide here even though Lean
+# is perfectly happy with them.
+#
+# THE LIST IS CURRENTLY EMPTY, and that is a checked fact rather than an oversight:
+# `python scripts/formalization_index.py check` fails on an undeclared duplicate, so
+# a name that needs allowlisting here cannot land silently.
+#
+# It held exactly one entry until 2026-08-09.  That entry read:
+#
+#   # constMul: `CylinderFourier.GaussProfile.constMul` (Witness/ProfileDeriv.lean, a
+#   # constant multiple of a Gaussian profile) and
+#   # `LandauDamping.Nonlinear.Witness.Packet.constMul` (Witness/PacketAlgebra.lean, a
+#   # constant multiple of a packet).  The second is defined *through* the first, and both
+#   # names are the right ones for their own namespace.
+#   constMul
+#
+# It was removed because the collision no longer exists in this repository: the
+# `PROM-P08-base` promotion moved `Witness/ProfileDeriv.lean` -- and with it
+# `GaussProfile.constMul` -- to `AnalysisBase/HarmonicAnalysis/GaussProfileDeriv.lean`,
+# leaving `Packet.constMul` as the only `constMul` on any page here.  A stale entry
+# silences the gate for a name, so it goes when its reason goes.  Nothing collides in
+# `AnalysisBase` either: `GaussProfile.constMul` is the only `constMul` on its pages.
+
+# --------------------------------------------------------------------------------------
+# Re-opened 2026-08-14 by the P11 slice-1 commit, with two entries.
+#
+# `FieldTrace.continuous_jbr` and `FieldTrace.continuous_jbr_rpow`
+# (`Base/GevreySymbol/GaussAbsorption.lean`) are the continuity of the Japanese bracket and
+# of its real powers over an **arbitrary seminormed additive commutative group**, which is
+# what the Gevrey--Gauss moment integrand needs (its variable is
+# `EuclideanSpace R (Fin n)`, not `R`).
+#
+# Two landed declarations carry the same bare names at the *real-line* instance only:
+#   `LandauDamping.Echo.continuous_jbr`        (`Echo/Defs.lean`)
+#   `Volterra.Resolvent.continuous_jbr_rpow`   (`Volterra/Resolvent/Weights.lean`)
+# Lean is happy -- three distinct namespaces -- and the index is not, because it keys on the
+# bare name.
+#
+# Allowlisted rather than renamed because the names are the right ones in each namespace, and
+# rather than unified because unifying them means either moving the two landed lemmas into
+# `FieldTrace` (wrong namespace for both) or re-pointing their call sites at a `Base/` module
+# that `Echo/` and `Volterra/` have no other reason to import. The generalization is the
+# natural merge target when `PROM-P11-symbol` is executed: at that point the `FieldTrace`
+# pair moves to `AnalysisBase` and the two ad-hoc real-line copies should be deleted in
+# favour of it. Filed as `HYG-P11-jbr-continuity`.
+continuous_jbr
+continuous_jbr_rpow
+
+# --------------------------------------------------------------------------------------
+# Added 2026-08-14 by the P11 item-21/22 commit, two names, one reason.
+#
+# `LandauDamping.Density.Cstar` / `Cstar_nonneg` (`Gevrey/Density/Easy.lean`) is P11
+# `eq:P11-Cstar`s constant `C_* = 2^{sigma/2} 3^sigma 2 C_W`. `LandauDamping.Background.Cstar`
+# / `Cstar_nonneg` (`Gevrey/Background/Estimate.lean`) is P07 `eq:P07-Cstar`s `C_star`, a
+# completely different constant.
+#
+# **Both papers write the constant `C_*`**, so both Lean names are the faithful transcription in
+# their own namespace, and the P11 blueprint fixes `Density.Cstar` explicitly. Lean is happy
+# (distinct namespaces); the index keys on the bare name, hence these lines.
+#
+# Unlike `continuous_jbr` below/above, this is NOT a deferral and has no register entry: neither
+# name is a generalization of the other and there is nothing to merge at promotion time. Two
+# packets simply use the same symbol for different constants, which is a fact about the source, not
+# a debt. Do not "unify" them.
+Cstar
+Cstar_nonneg
+
+# --------------------------------------------------------------------------------------
+# Added 2026-08-22 by P18, two names, one reason: **`A3`'s constant on two different
+# carriers**.
+#
+# `LandauDamping.Limit.smoothingConst` / `smoothingConst_nonneg` (`Limit/Smoothing.lean`) is
+# `A3`'s constant on the **coefficient carrier** (`Limit.xlowNorm`, velocity moments as explicit
+# indices): `N_m Gamma + (1+|t|) N_m (#a d (1+floor m)) (C_1(eps) + Gamma)`.
+# `LandauDamping.RegularizedVP.smoothingConst` (`RegularizedVP/Concrete/Smoothing.lean`) is
+# `A3`'s constant on `Xast d 0` (velocity weight in the measure `muXast`):
+# `1 + (1+T) kappa_0 mu_1 / eps`.
+#
+# Same role in the same source lemma (`lem:P00-Smap`), genuinely different objects on genuinely
+# different carriers, and **nothing relates them** -- which is the honest state of affairs under
+# `DEC-GA-carrier` (the endgame's existence theory runs on the coefficient carrier, and
+# `MATH-P16-smoothing-xast` stays open as base-library work with no critical-path consumer). Lean
+# is happy (distinct namespaces); the index keys on the bare name, hence these lines.
+#
+# This is NOT a deferral and has no register entry of its own: neither is a generalization of the
+# other and there is nothing to merge. Do not "unify" them; if the `Xast` A3 is ever proved at a
+# budget `M >= 1`, the two constants will still be about different norms.
+smoothingConst
+smoothingConst_nonneg
+
+# --------------------------------------------------------------------------------------
+# Added 2026-08-27 by P20b Part A, three names, one reason: **the graded twin of an order-`0`
+# declaration lives in a different Lean namespace with the same short name.**
+#
+# `Limit.RegIterZero.aemeas` (`Existence/Class.lean`) vs `Limit.RegIterHi.aemeas`
+# (`Existence/HiClass.lean`) -- a.e.-strong measurability of the coefficient fibre, and of every
+# MOMENT fibre at every multi-index.
+# `Limit.PicardSetup.mono_radius` (`Existence/Local.lean`) vs `Limit.PicardSetupHi.mono_radius`
+# (`Existence/HiSetup.lean`) -- shrinking the elapsed radius at a fixed absolute horizon, for the
+# order-`0` bundle and for the graded bundle (which additionally has to shrink `htop`).
+# `Limit.PicardSetup.sin_nonneg` (`Existence/Local.lean`, `0 <= Sin` for the SCALAR datum envelope)
+# vs `Limit.MomentData.sin_nonneg` (`Existence/HiClass.lean`, `0 <= Sin n` at EVERY order, and
+# routed through monotonicity rather than through the envelope field precisely because at `d = 0`
+# the only attainable total order is `0`).
+#
+# Lean is happy (distinct namespaces); the index keys on the bare name, hence these lines. This is
+# NOT a deferral: the graded declaration is the general one and the order-`0` one is recovered from
+# it (`Limit.RegIterHi.toRegIterZero`), so there is nothing to merge -- the order-`0` names stay
+# because ~40 landed call sites use them.
+#
+# `norm_sub_le` and `continuousOn_comp` are the same situation one level down:
+# `Limit.RegIterZero.norm_sub_le`/`continuousOn_comp` (`Existence/Class.lean`) read the coefficient
+# field, and `Limit.RegIterHi.norm_sub_le`/`continuousOn_comp` (`Existence/HiClass.lean`) read the
+# `beta`-th MOMENT, with the Lipschitz budget at the total order. The graded proof is the order-`0`
+# proof transcribed at index `beta`; the two cannot be merged because `RegIterZero` has no `beta`.
+aemeas
+mono_radius
+sin_nonneg
+norm_sub_le
+continuousOn_comp
+
+# --------------------------------------------------------------------------------------
+# Added 2026-08-27 by P20b Part B Layer G2, eight names, one reason: **the Gevrey-weighted twin
+# of a polynomial-envelope declaration lives in a different Lean namespace with the same short
+# name.**
+#
+# `Limit.EnvBound.{nonneg, norm_le, mono, zero, sub, add, sub', const_mul}`
+# (`Existence/Envelope.lean`) is the algebra of the POLYNOMIAL envelope
+# `<k,eta>^{q0}||c(k,eta)|| <= S`; `Limit.GevBound.{...}` (`Existence/Gevrey/Envelope.lean`) is the
+# same algebra for the GEVREY envelope `e^{lambda<k,eta>^s}||c(k,eta)|| <= G`.
+#
+# The two predicates are genuinely different objects, not two spellings of one: the only
+# implication between them is one-directional (`GevBound.toEnvBound`), and the converse is
+# provably unavailable (register entry `MATH-P20-gevrey-upgrade`). So there is nothing to merge,
+# and each short name is the right name in its own namespace. `GevBound` additionally has
+# `mono_radius` (already allowlisted above, for an unrelated pair), `real_const_mul`,
+# `toEnvBound` and `norm_le_exp_neg`, which collide with nothing.
+nonneg
+norm_le
+mono
+zero
+sub
+add
+sub'
+const_mul
+
+# --------------------------------------------------------------------------------------
+# Added 2026-09-10 by the R10 global/public assembly packet, twenty-two names, and NONE of them
+# is that packet's: `python scripts/formalization_index.py check` was already failing at
+# `2191b15` on exactly these, and the packet's close pass is the first thing that ran it. They
+# are recorded rather than repaired because in every case the two declarations are the right
+# name in their own namespace.
+#
+# Three groups.
+#
+# (1) `Limit.CauchyRepair` vs `Limit.EpsilonLimit.HkmClass` -- the unregularized-difference class
+# data. `Limit/CauchyRepair/UniqData.lean` and `Limit/EpsilonLimit/HkmClass/ClassOnData.lean`
+# are the same bundle of difference-class fields read at two carriers (the repaired Cauchy
+# argument and the horizon class), so each field name appears twice by design.
+M_nonneg
+diff_S3RegX
+diff_fin0
+diff_fin1
+diff_integrable
+diff_isVelocityMomentFamilyOn
+diff_meas
+diff_measFibre
+dim_half_lt
+hL2low
+hbound0
+hbound1
+hf0bound0
+hf0bound1
+hf0fin0
+hf0fin1
+hf0measFibre
+hfin0
+hfin1
+#
+# (2) `Limit/CauchyRepair/Energy.lean` vs `Limit/CauchyRepair/EnergyLocal.lean` -- the global and
+# the localized energy-differentiation inputs, whose two shared helpers have the same role in
+# each.
+aestronglyMeasurable_weight_mul_norm_sq
+memLp_sobolevMulCoeff
+#
+# (3) `Limit/EpsilonLimit/HkmClass/RhsLineDeriv.lean` vs `Limit/RetainedIncrement/Norm.lean` had
+# a third pair here, `gradVCoeff_eq_dtMoment_zero`. It is GONE, not allowlisted: repairing the
+# retained-increment subtree put both files in `All.lean`, where a duplicate is a hard
+# environment error rather than an index complaint, so the copy in `Norm.lean` was renamed to
+# `gradVCoeff_apply_eq_dtMoment_zero` (it is the `j`-component of the other).
